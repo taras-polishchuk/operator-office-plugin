@@ -72,7 +72,7 @@ reads, renders, and forwards a narrow set of operator decisions. Docs: `docs/ope
 - Approvals: Hermes-native human gates only (`blocked/needs_input`, `review` on a human lane), HMAC-bound to
   action + target + task fingerprint + expiry, explicit confirm, idempotent, audited (`state/pixel-office/office-audit.jsonl`).
 - Live: Kanban WS with cursor replay after reconnect, snapshot reconciliation, LIVE/RECONNECTING/OFFLINE pill, last-good snapshot banner.
-- Client markers (`acme`, `acme-infra`, `acme-product`, `acme-product`, `acme-legacy`) withhold tasks, events and missions (projection filter, not isolation).
+- Client markers (env `OFFICE_CLIENT_MARKERS` or rooms.json `client_markers`) withhold tasks, events and missions (projection filter, not isolation).
 - Keys: `1-9` rooms, arrows on the floor plan, `/` search, `Esc` close.
 
 ```

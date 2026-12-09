@@ -8,17 +8,14 @@ The office is the operator's ambient view. If it surfaced client work in the sam
 
 ## Markers
 
-The plugin recognizes these case-insensitive substrings in task titles, task bodies, mission slugs, mission names, profile names, and event payloads:
+The plugin recognizes case-insensitive substrings in task titles, task bodies, mission slugs, mission names, profile names, and event payloads. The list is configured per install, no client names ship in the code:
 
-- `acme`
-- `acme-infra`
-- `acme-product`
-- `acme-product`
-- `acme-legacy`
+- env `OFFICE_CLIENT_MARKERS="acme,acme-infra,acme-product"` (comma-separated), or
+- `"client_markers": ["acme", "acme-infra"]` in `$HERMES_HOME/state/pixel-office/rooms.json` (wins over the env).
 
 A task whose title contains any of these substrings (case-insensitive) is withheld from the office tab. A mission whose slug contains any of them is withheld from the Missions panel. An event whose payload contains any of them is withheld from the live event stream.
 
-The list is closed. Adding a new marker is a code change in `plugin/office_control.py` and a new release.
+Adding a marker is a config change: edit the env or rooms.json and reload the dashboard.
 
 ## What "withheld" means in practice
 
@@ -42,12 +39,12 @@ The approvals queue is the list of decisions the operator owes. If a client appr
 - A team with a marker in its name is hidden from the teams panel. Its members are not hidden (they are real profiles with their own names); only the team grouping is hidden.
 - A Kanban board whose name contains a marker is hidden from the office. The board still exists; the operator can still see it in the regular Kanban view.
 - A profile that was previously visible but whose name was changed to contain a marker is hidden on the next snapshot.
-- A marker substring inside a longer word is matched (`acme-product` matches `myacme-producttask`).
+- A marker substring inside a longer word is matched (`acme` matches `myacmetask`).
 
 ## How to debug a "where did my task go" complaint
 
 1. Open the task in regular Kanban. Confirm the title and body.
-2. Run `grep -iE 'acme|acme-infra|acme-product|acme-product|acme-legacy' <task-title-or-body>`. If it matches, the office is correctly withholding it.
+2. Run `grep -iE 'acme|acme-infra'` (your configured markers) <task-title-or-body>`. If it matches, the office is correctly withholding it.
 3. To override (one-off): rename the task in Kanban. The office will show it on the next snapshot.
 4. Permanent: do not put client markers in task titles. Use a client-tag field instead, and the office will not see it.
 

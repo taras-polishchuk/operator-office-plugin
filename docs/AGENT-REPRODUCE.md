@@ -123,7 +123,7 @@ A working deployment answers "yes" to all of these:
 2. `GET /api/plugins/pixel-office/bootstrap` returns a JSON with non-empty `agents`, `teams`, `rooms`, `boards`.
 3. The browser shows all 9 rooms, the side panel is populated, and selecting a board shows tasks.
 4. Approvals queue (left panel) shows items whenever a Kanban task is in a human lane (e.g. `review`, `blocked`).
-5. Client-marker tokens (`acme`, `acme-infra`, `acme-product`, `acme-product`, `acme-legacy`) are recognized and withhold matching content. See `docs/CLIENT-MARKERS.md`.
+5. Client-marker tokens from `OFFICE_CLIENT_MARKERS` or rooms.json `client_markers` are recognized and withhold matching content. See `docs/CLIENT-MARKERS.md`.
 
 ## 10. What can go wrong
 

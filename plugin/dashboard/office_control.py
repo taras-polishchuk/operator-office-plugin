@@ -134,7 +134,9 @@ DEFAULT_ROOMS: list[dict] = [
 
 # Corporate / client markers. A task matching one is withheld from every
 # personal room (only counted). Projection filter only, not isolation.
-DEFAULT_CLIENT_MARKERS = ["acme", "acme-infra", "acme-product", "acme-product", "acme-legacy"]
+# Set OFFICE_CLIENT_MARKERS="acme,acme-infra" (comma-separated) or use
+# `client_markers` in rooms.json. No client names ship in the code.
+DEFAULT_CLIENT_MARKERS = [m.strip().lower() for m in os.environ.get("OFFICE_CLIENT_MARKERS", "").split(",") if m.strip()]
 
 # Client boards (settings `clientBoards`). Every task on these boards is
 # treated as confidential client work; on personal boards the existing
